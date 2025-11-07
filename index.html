@@ -18,6 +18,7 @@
       background: linear-gradient(135deg, #000 0%, #111 50%, #222 100%);
       color: #fff;
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     /* HEADER */
@@ -34,6 +35,7 @@
       padding: 1rem 2rem;
       z-index: 1000;
       border-bottom: 2px solid #e60000;
+      transition: background 0.3s;
     }
 
     header h1 {
@@ -43,6 +45,11 @@
       -webkit-text-fill-color: transparent;
       font-weight: 700;
       letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
     }
 
     nav a {
@@ -67,6 +74,47 @@
 
     nav a:hover::after {
       width: 100%;
+    }
+
+    /* MOBILE MENU */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 25px;
+      background: white;
+      margin: 4px 0;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        background: rgba(0,0,0,0.9);
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 100%;
+        text-align: center;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      nav a {
+        margin: 1rem 0;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
     }
 
     /* HOME */
@@ -143,6 +191,16 @@
       overflow: hidden;
       transition: transform 0.3s, box-shadow 0.3s;
       border: 2px solid #222;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeInUp 0.8s forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .product:hover {
@@ -164,9 +222,33 @@
     }
 
     .product p {
-      margin: 0 1rem 1.2rem;
+      margin: 0 1rem 1rem;
       color: #ccc;
       font-size: 0.95rem;
+    }
+
+    .price {
+      color: #007bff;
+      font-weight: 600;
+      margin: 0 1rem 1rem;
+    }
+
+    .add-cart {
+      display: block;
+      width: calc(100% - 2rem);
+      margin: 0 auto 1rem;
+      padding: 0.7rem;
+      background: linear-gradient(90deg, #e60000, #007bff);
+      color: #fff;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .add-cart:hover {
+      transform: scale(1.05);
     }
 
     /* ABOUT */
@@ -177,6 +259,29 @@
       color: #ddd;
       font-size: 1.1rem;
       line-height: 1.6;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    /* BACK TO TOP BUTTON */
+    #topBtn {
+      display: none;
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(90deg, #e60000, #007bff);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: transform 0.3s;
+      z-index: 999;
+    }
+
+    #topBtn:hover {
+      transform: translateY(-5px);
     }
 
     footer {
@@ -197,7 +302,10 @@
 <body>
   <header>
     <h1>Flowstix</h1>
-    <nav>
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </div>
+    <nav id="nav">
       <a href="#home">Home</a>
       <a href="#shop">Shop</a>
       <a href="#about">About Us</a>
@@ -217,30 +325,40 @@
         <img src="https://images.unsplash.com/photo-1574785820350-4a4e46f0a1fc?auto=format&fit=crop&w=800&q=80" alt="Knee Hockey Stick">
         <h3>Knee Hockey Stick</h3>
         <p>Lightweight, durable, and perfect for indoor battles. Flow-approved for the ultimate mini rink showdown.</p>
+        <div class="price">$24.99</div>
+        <a href="#" class="add-cart">Add to Cart</a>
       </div>
 
       <div class="product">
         <img src="https://images.unsplash.com/photo-1616612525268-6e9c7482e25e?auto=format&fit=crop&w=800&q=80" alt="Mini Lacrosse Stick">
         <h3>Mini Lacrosse Stick</h3>
         <p>Authentic pocket, handcrafted design, and full-field energy — shrunken down for your mini matchups.</p>
+        <div class="price">$29.99</div>
+        <a href="#" class="add-cart">Add to Cart</a>
       </div>
 
       <div class="product">
         <img src="https://images.unsplash.com/photo-1587080413959-7a4564b5c930?auto=format&fit=crop&w=800&q=80" alt="Custom Flow Pack">
         <h3>Custom Flow Pack</h3>
         <p>Get your name, number, and colors custom printed on your sticks. Be unique. Be Flowstix.</p>
+        <div class="price">$49.99</div>
+        <a href="#" class="add-cart">Add to Cart</a>
       </div>
 
       <div class="product">
         <img src="https://images.unsplash.com/photo-1574625814651-e6078f89f8d4?auto=format&fit=crop&w=800&q=80" alt="Hockey Stick Extension">
         <h3>Hockey Stick Extension</h3>
         <p>Extend your reach and control with our premium Flowstix extension — lightweight, durable, and built for accuracy.</p>
+        <div class="price">$14.99</div>
+        <a href="#" class="add-cart">Add to Cart</a>
       </div>
 
       <div class="product">
         <img src="https://images.unsplash.com/photo-1603732063542-6f8c24bc48c1?auto=format&fit=crop&w=800&q=80" alt="Knee Hockey Goalie Stick">
         <h3>Knee Hockey Goalie Stick</h3>
         <p>Protect the net like a pro. Designed for fast reflexes, balance, and unbeatable mini-rink coverage.</p>
+        <div class="price">$27.99</div>
+        <a href="#" class="add-cart">Add to Cart</a>
       </div>
     </div>
   </section>
@@ -255,5 +373,30 @@
   <footer>
     <p>© 2025 Flowstix. All Rights Reserved.</p>
   </footer>
+
+  <button id="topBtn" title="Back to top">↑</button>
+
+  <script>
+    // Back to top button
+    const topBtn = document.getElementById("topBtn");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        topBtn.style.display = "block";
+      } else {
+        topBtn.style.display = "none";
+      }
+    };
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById("menu-toggle");
+    const nav = document.getElementById("nav");
+    menuToggle.addEventListener("click", () => {
+      nav.classList.toggle("active");
+    });
+  </script>
 </body>
 </html>
+
