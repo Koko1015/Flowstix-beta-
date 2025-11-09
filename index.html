@@ -2,299 +2,123 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flowstix | Mini Lacrosse & Knee Hockey Gear</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flowstix - Knee Hockey & Lacrosse Sticks</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-    }
-
     body {
-      background: linear-gradient(135deg, #000 0%, #111 50%, #222 100%);
-      color: #fff;
-      scroll-behavior: smooth;
-      overflow-x: hidden;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff;
+      color: #111;
     }
-
-    /* HEADER */
     header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(10px);
-      color: white;
+      background: #000;
+      padding: 20px 30px;
+      color: #fff;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1rem 2rem;
-      z-index: 1000;
-      border-bottom: 2px solid #e60000;
-      transition: background 0.3s;
     }
-
     header h1 {
-      font-size: 1.8rem;
-      background: linear-gradient(90deg, #e60000, #007bff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      margin: 0;
       font-weight: 700;
-      letter-spacing: 2px;
+      font-size: 1.8rem;
+      color: #e50000; /* red */
     }
-
-    nav {
-      display: flex;
-      align-items: center;
-    }
-
     nav a {
-      color: white;
+      color: #1a73e8; /* blue */
+      margin-left: 25px;
       text-decoration: none;
-      margin-left: 1.5rem;
-      font-weight: 500;
-      position: relative;
-      transition: color 0.3s;
+      font-weight: 600;
+      transition: color 0.3s ease;
     }
-
-    nav a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, #e60000, #007bff);
-      transition: width 0.3s;
+    nav a:hover {
+      color: #e50000;
     }
-
-    nav a:hover::after {
-      width: 100%;
+    main {
+      padding: 40px 30px;
+      max-width: 1200px;
+      margin: 0 auto;
     }
-
-    /* MOBILE MENU */
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      cursor: pointer;
+    section {
+      margin-bottom: 60px;
     }
-
-    .menu-toggle span {
-      height: 3px;
-      width: 25px;
-      background: white;
-      margin: 4px 0;
-      border-radius: 2px;
-      transition: 0.3s;
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: #000;
+      border-bottom: 3px solid #e50000;
+      display: inline-block;
+      padding-bottom: 5px;
     }
-
-    @media (max-width: 768px) {
-      nav {
-        display: none;
-        flex-direction: column;
-        background: rgba(0,0,0,0.9);
-        position: absolute;
-        top: 70px;
-        right: 0;
-        width: 100%;
-        text-align: center;
-      }
-
-      nav.active {
-        display: flex;
-      }
-
-      nav a {
-        margin: 1rem 0;
-      }
-
-      .menu-toggle {
-        display: flex;
-      }
-    }
-
-    /* HOME */
-    #home {
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
-                  url('https://images.unsplash.com/photo-1603732209232-8c0a9b472151?auto=format&fit=crop&w=1600&q=80') center/cover;
-      background-attachment: fixed;
-      padding: 0 20px;
-    }
-
-    #home h2 {
-      font-size: 3rem;
-      background: linear-gradient(90deg, #e60000, #007bff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 1rem;
-    }
-
+    /* Home Screen */
     #home p {
       font-size: 1.2rem;
-      color: #ddd;
       max-width: 700px;
-      margin: 0 auto 1.5rem;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.8rem 1.8rem;
-      background: linear-gradient(90deg, #e60000, #007bff);
-      color: white;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 5px 20px rgba(0,0,0,0.4);
-    }
-
-    /* SECTIONS */
-    section {
-      padding: 100px 20px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    section h2 {
-      font-size: 2.5rem;
-      text-align: center;
-      margin-bottom: 2rem;
-      background: linear-gradient(90deg, #e60000, #007bff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* SHOP */
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-    }
-
-    .product {
-      background: #111;
-      border-radius: 15px;
-      overflow: hidden;
-      transition: transform 0.3s, box-shadow 0.3s;
-      border: 2px solid #222;
-      opacity: 0;
-      transform: translateY(40px);
-      animation: fadeInUp 0.8s forwards;
-    }
-
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .product:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 6px 25px rgba(0,0,0,0.6);
-      border-color: #007bff;
-    }
-
-    .product img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-    }
-
-    .product h3 {
-      color: #fff;
-      margin: 0.8rem 1rem 0.3rem;
-      font-size: 1.2rem;
-    }
-
-    .product p {
-      margin: 0 1rem 1rem;
-      color: #ccc;
-      font-size: 0.95rem;
-    }
-
-    .price {
-      color: #007bff;
-      font-weight: 600;
-      margin: 0 1rem 1rem;
-    }
-
-    .add-cart {
-      display: block;
-      width: calc(100% - 2rem);
-      margin: 0 auto 1rem;
-      padding: 0.7rem;
-      background: linear-gradient(90deg, #e60000, #007bff);
-      color: #fff;
-      text-align: center;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background 0.3s, transform 0.3s;
-    }
-
-    .add-cart:hover {
-      transform: scale(1.05);
-    }
-
-    /* ABOUT */
-    #about p {
-      text-align: center;
-      max-width: 800px;
-      margin: 0 auto;
-      color: #ddd;
-      font-size: 1.1rem;
       line-height: 1.6;
-      animation: fadeInUp 0.8s ease forwards;
+      color: #222;
     }
 
-    /* BACK TO TOP BUTTON */
-    #topBtn {
-      display: none;
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      background: linear-gradient(90deg, #e60000, #007bff);
-      color: white;
-      border: none;
-      border-radius: 50%;
-      width: 45px;
-      height: 45px;
-      font-size: 20px;
-      cursor: pointer;
-      transition: transform 0.3s;
-      z-index: 999;
+    /* Shop Section */
+    #shop .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
     }
-
-    #topBtn:hover {
-      transform: translateY(-5px);
-    }
-
-    footer {
+    #shop .product {
+      border: 2px solid #000;
+      border-radius: 8px;
+      padding: 15px;
+      max-width: 220px;
       text-align: center;
-      padding: 2rem;
-      background: #000;
-      color: white;
-      border-top: 2px solid #e60000;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+      background: #fff;
+    }
+    #shop .product:hover {
+      transform: scale(1.05);
+      border-color: #e50000;
+      box-shadow: 3px 3px 15px rgba(229,0,0,0.3);
+    }
+    #shop .product img {
+      max-width: 180px;
+      height: auto;
+      margin-bottom: 12px;
+      border-radius: 6px;
+    }
+    #shop .product h3 {
+      font-size: 1.2rem;
+      margin: 8px 0;
+      color: #111;
+    }
+    #shop .product p {
+      font-size: 0.95rem;
+      color: #555;
     }
 
-    @media (max-width: 700px) {
-      #home h2 {
-        font-size: 2.2rem;
+    /* About Us */
+    #about p {
+      max-width: 700px;
+      font-size: 1.1rem;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      background: #000;
+      color: #fff;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 0.9rem;
+      margin-top: 50px;
+    }
+
+    @media(max-width: 700px) {
+      #shop .products {
+        flex-direction: column;
+        align-items: center;
       }
     }
   </style>
@@ -302,101 +126,59 @@
 <body>
   <header>
     <h1>Flowstix</h1>
-    <div class="menu-toggle" id="menu-toggle">
-      <span></span><span></span><span></span>
-    </div>
-    <nav id="nav">
+    <nav>
       <a href="#home">Home</a>
       <a href="#shop">Shop</a>
       <a href="#about">About Us</a>
     </nav>
   </header>
 
-  <section id="home">
-    <h2>Welcome to Flowstix</h2>
-    <p>Premium knee hockey sticks and mini traditional lacrosse sticks — built for players who live and breathe the game. Play hard, play smooth, play with flow.</p>
-    <a href="#shop" class="btn">Shop Now</a>
-  </section>
+  <main>
+    <section id="home">
+      <h2>Welcome to Flowstix</h2>
+      <p>Your premier source for quality knee hockey sticks and mini traditional lacrosse sticks. Shop the latest gear designed for performance, durability, and style. Join our community of passionate players!</p>
+    </section>
 
-  <section id="shop">
-    <h2>Shop Our Gear</h2>
-    <div class="products">
-      <div class="product">
-        <img src="https://images.unsplash.com/photo-1574785820350-4a4e46f0a1fc?auto=format&fit=crop&w=800&q=80" alt="Knee Hockey Stick">
-        <h3>Knee Hockey Stick</h3>
-        <p>Lightweight, durable, and perfect for indoor battles. Flow-approved for the ultimate mini rink showdown.</p>
-        <div class="price">$24.99</div>
-        <a href="#" class="add-cart">Add to Cart</a>
+    <section id="shop">
+      <h2>Shop Now</h2>
+      <div class="products">
+        <div class="product">
+          <img src="images/knee_hockey_stick.png" alt="Knee Hockey Stick" />
+          <h3>Knee Hockey Stick</h3>
+          <p>Durable, lightweight, and perfect for street or rink play.</p>
+        </div>
+        <div class="product">
+          <img src="images/mini_lacrosse_stick.png" alt="Mini Traditional Lacrosse Stick" />
+          <h3>Mini Traditional Lacrosse Stick</h3>
+          <p>Compact and agile for fast-paced games and training.</p>
+        </div>
+        <div class="product">
+          <img src="images/custom_flow_pack.png" alt="Custom Flow Pack" />
+          <h3>Custom Flow Pack</h3>
+          <p>A collection of custom accessories tailored for Flowstix players.</p>
+        </div>
+        <div class="product">
+          <img src="images/hockey_stick_extension.png" alt="Hockey Stick Extension" />
+          <h3>Hockey Stick Extension</h3>
+          <p>Extend your stick length for better reach and control.</p>
+        </div>
+        <div class="product">
+          <img src="images/knee_hockey_goalie_stick.png" alt="Knee Hockey Goalie Stick" />
+          <h3>Knee Hockey Goalie Stick</h3>
+          <p>Specially designed for goalie protection and control.</p>
+        </div>
       </div>
+    </section>
 
-      <div class="product">
-        <img src="https://images.unsplash.com/photo-1616612525268-6e9c7482e25e?auto=format&fit=crop&w=800&q=80" alt="Mini Lacrosse Stick">
-        <h3>Mini Lacrosse Stick</h3>
-        <p>Authentic pocket, handcrafted design, and full-field energy — shrunken down for your mini matchups.</p>
-        <div class="price">$29.99</div>
-        <a href="#" class="add-cart">Add to Cart</a>
-      </div>
-
-      <div class="product">
-        <img src="https://images.unsplash.com/photo-1587080413959-7a4564b5c930?auto=format&fit=crop&w=800&q=80" alt="Custom Flow Pack">
-        <h3>Custom Flow Pack</h3>
-        <p>Get your name, number, and colors custom printed on your sticks. Be unique. Be Flowstix.</p>
-        <div class="price">$49.99</div>
-        <a href="#" class="add-cart">Add to Cart</a>
-      </div>
-
-      <div class="product">
-        <img src="https://images.unsplash.com/photo-1574625814651-e6078f89f8d4?auto=format&fit=crop&w=800&q=80" alt="Hockey Stick Extension">
-        <h3>Hockey Stick Extension</h3>
-        <p>Extend your reach and control with our premium Flowstix extension — lightweight, durable, and built for accuracy.</p>
-        <div class="price">$14.99</div>
-        <a href="#" class="add-cart">Add to Cart</a>
-      </div>
-
-      <div class="product">
-        <img src="https://images.unsplash.com/photo-1603732063542-6f8c24bc48c1?auto=format&fit=crop&w=800&q=80" alt="Knee Hockey Goalie Stick">
-        <h3>Knee Hockey Goalie Stick</h3>
-        <p>Protect the net like a pro. Designed for fast reflexes, balance, and unbeatable mini-rink coverage.</p>
-        <div class="price">$27.99</div>
-        <a href="#" class="add-cart">Add to Cart</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <h2>About Us</h2>
-    <p>
-      Flowstix was started by a group of players who wanted to keep the game alive off the rink and field. We craft every stick with precision, passion, and pride — because we play too. Whether it's a basement brawl or a dorm room challenge, Flowstix gear keeps your game smooth, fast, and full of style.
-    </p>
-  </section>
+    <section id="about">
+      <h2>About Us</h2>
+      <p>Flowstix is a team of passionate players and creators dedicated to bringing you the best in knee hockey and mini lacrosse sticks. We focus on quality, innovation, and community, ensuring every product delivers exceptional performance on and off the rink.</p>
+    </section>
+  </main>
 
   <footer>
-    <p>© 2025 Flowstix. All Rights Reserved.</p>
+    &copy; 2025 Flowstix. All rights reserved.
   </footer>
-
-  <button id="topBtn" title="Back to top">↑</button>
-
-  <script>
-    // Back to top button
-    const topBtn = document.getElementById("topBtn");
-    window.onscroll = function() {
-      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-        topBtn.style.display = "block";
-      } else {
-        topBtn.style.display = "none";
-      }
-    };
-    topBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    // Mobile menu toggle
-    const menuToggle = document.getElementById("menu-toggle");
-    const nav = document.getElementById("nav");
-    menuToggle.addEventListener("click", () => {
-      nav.classList.toggle("active");
-    });
-  </script>
 </body>
 </html>
 
